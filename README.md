@@ -2,9 +2,9 @@
 
 A mod for the game [Lay of the Land](https://store.steampowered.com/app/2776090) that lets you craft in the Crafting menu. Every recipe gets a **Craft** button that uses what is in your bag, so you no longer have to drop the ingredients on the ground. This is an unofficial fan mod, not made or supported by the game's developer.
 
-**[Download MenuCrafting-1.0.zip](https://github.com/csdave420/LOTLMenuCrafting/raw/main/builds/1.0/MenuCrafting-1.0.zip)** · [Patch notes](CHANGELOG.md) · [Source code](source)
+**[Download MenuCrafting-1.0.1.zip](https://github.com/csdave420/LOTLMenuCrafting/raw/main/builds/1.0.1/MenuCrafting-1.0.1.zip)** · [Patch notes](CHANGELOG.md) · [Source code](source)
 
-**This is a test build.** It was tested with a stand-in for the game, not in the real game yet. Back up your saves before you use it: copy the folder `%LOCALAPPDATA%\LayOfTheLand\Saved\SaveGames`.
+**This is a test build.** Crafting with the button works in the real game (28 December 2026). The new look of the button in 1.0.1 was tested with a stand-in for the game, not in the real game yet. Back up your saves before you use it: copy the folder `%LOCALAPPDATA%\LayOfTheLand\Saved\SaveGames`.
 
 ## What it does
 - **Craft:** click the button to make one, or hold it to keep making more.
@@ -24,10 +24,10 @@ You need Windows and your own copy of the game.
 
 1. Open the game's folder: `steamapps\common\Lay of the Land\LayOfTheLand\Binaries\Win64`.
 2. You need the mod loader UE4SS v4.0.0. If you already use the [multiplayer mod](https://github.com/csdave420/Lay-OF-Land-SERVER) or set up the [LOTL Mod Kit](https://github.com/csdave420/LOTLModKit), you have it. If not, extract [UE4SS_v4.0.0.zip](https://github.com/UE4SS-RE/RE-UE4SS/releases/download/v4.0.0/UE4SS_v4.0.0.zip) into that folder. `dwmapi.dll` must end up next to `LayOfTheLand-Win64-Shipping.exe`.
-3. Extract `MenuCrafting-1.0.zip` into the same folder and let Windows merge the `ue4ss` folders. With the Mod Kit you can choose **Install a zip** instead.
+3. Extract `MenuCrafting-1.0.1.zip` into the same folder and let Windows merge the `ue4ss` folders. With the Mod Kit you can choose **Install a zip** instead.
 4. Restart the game and open the Crafting menu.
 
-To remove the mod, delete the folder `ue4ss\Mods\MenuCrafting`.
+To update, close the game and extract the new zip over the old files. To remove the mod, delete the folder `ue4ss\Mods\MenuCrafting`.
 
 ## Good to know
 - In multiplayer, everyone who wants the buttons needs the mod.
