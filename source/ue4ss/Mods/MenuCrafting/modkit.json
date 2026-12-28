@@ -1,0 +1,8 @@
+{
+  "name": "Menu Crafting",
+  "author": "csdave420",
+  "version": "1.0",
+  "about": "A Craft button on every recipe in the game's Crafting menu. It uses the ingredients in your bag.",
+  "kind": "script",
+  "kit": "1.1"
+}

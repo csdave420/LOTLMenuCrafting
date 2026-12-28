@@ -1,0 +1,5 @@
+# The game's own files do not belong here
+LayOfTheLand*.exe
+*.pak
+*.ucas
+*.utoc
