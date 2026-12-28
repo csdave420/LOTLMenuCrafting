@@ -2,6 +2,25 @@
 
 Newest version first. All versions are kept in the [builds](builds) folder.
 
+## 1.0.1 (28 December 2026)
+
+**Works with:** the same as 1.0.
+
+### Fixed
+- The pictures of the items were stretched, and the names and ingredients were pushed off the side.
+- The word "Craft" on the button was too small to read.
+
+### Changed
+- Long names, such as "Flammable Titanium Arrow", are drawn a little smaller so they don't run into the button.
+
+### Update
+Close the game and extract the zip over the old files.
+
+### Files
+| File | SHA-256 |
+| --- | --- |
+| [MenuCrafting-1.0.1.zip](builds/1.0.1/MenuCrafting-1.0.1.zip) | `647353f7a7c95c5d1a6e855dad5353b7efe19a75941f21f99f255e33dd958a7f` |
+
 ## 1.0 (28 December 2026)
 
 First version. Test build.

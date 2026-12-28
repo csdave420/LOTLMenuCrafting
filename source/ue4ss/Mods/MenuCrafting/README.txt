@@ -1,4 +1,4 @@
-Menu Crafting 1.0, a mod for Lay of the Land
+Menu Crafting 1.0.1, a mod for Lay of the Land
 
 Newest version: https://github.com/csdave420/LOTLMenuCrafting
 

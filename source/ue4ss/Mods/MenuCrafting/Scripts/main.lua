@@ -1,13 +1,13 @@
 -- Menu Crafting: a Craft button on every recipe in the game's Crafting menu.
 -- It follows the game's own rules (PlayerCharacter:CraftItem), but takes the ingredients from your bag instead of from the ground.
 local lotl = require("lotl")
-local VERSION = "1.0"
+local VERSION = "1.0.1"
 
 ---------------------------------------------------------------- settings
 local HOLD = 0.5                -- hold the button this many seconds to go on crafting
 local AGAIN = 0.15              -- then one more every so many seconds
 local TEXT = "Craft"
-local X, Y, W, H = 408, 4, 92, 34                                           -- where the button sits in a recipe, which is 500 wide and 100 high
+local X, Y, W, H = 400, 0, 100, 36                                          -- where the button sits in a recipe, which is 500 wide and 100 high. W and H can't be more than 100, see add_button
 
 ---------------------------------------------------------------- small things
 local ok, find = lotl.valid, lotl.find
@@ -105,13 +105,22 @@ local function hook()                                                       -- t
         RegisterHook(BUTTON .. ":GamepadClicked", on)
     end)
 end
-local function add_button(main, row)                                        -- the icon's panel, which can hold things anywhere in the recipe
-    local panel = row.ProducedItemStackText:GetParent(); local n = panel:GetChildrenCount()
-    for i = 3, n - 1 do local c = panel:GetChildAt(i); if ok(c) and class(c) == "W_SmallButton_C" then return c end end      -- still there from before this mod was reloaded
-    local b = find("/Script/UMG.Default__WidgetBlueprintLibrary"):Create(row, find(BUTTON), main:GetOwningPlayer()); if not ok(b) then error("the game made no button") end
-    b["In Stretch"] = 2                                                     -- the text is made to fit
-    local slot = panel:AddChildToCanvas(b); slot:SetPosition({ X = X + 0.0, Y = Y + 0.0 }); slot:SetSize({ X = W + 0.0, Y = H + 0.0 }); slot:SetZOrder(5)
-    row.ProducedItemName:SetVisibility(3)                                   -- the name reaches over the button and would catch the clicks
+local function xy(x, y) return { X = x + 0.0, Y = y + 0.0 } end
+local function width(s)                                                     -- how wide a name is in the menu's font, at the size that the game uses for it
+    local n = 0; for _, c in utf8.codes(s, true) do c = c < 128 and string.char(c) or "?"; n = n + (c:find("[ !.:il|]") and 0.222 or c:find("[MWmw]") and 0.767 or c:find("[at&#]") and 0.677 or 0.6) end; return n * 26.67
+end
+local function add_button(main, row)
+    local panel = row.ProducedItemStackText:GetParent(); local b            -- the box with the picture, the one place in a recipe where things can lie over each other
+    for i = 3, panel:GetChildrenCount() - 1 do local c = panel:GetChildAt(i); if ok(c) and class(c) == "W_SmallButton_C" then b = c end end      -- still there from before this mod was reloaded
+    if not b then
+        b = find("/Script/UMG.Default__WidgetBlueprintLibrary"):Create(row, find(BUTTON), main:GetOwningPlayer()); if not ok(b) then error("the game made no button") end
+        panel:AddChildToCanvas(b)
+    end
+    -- The box grows with what is in it and the picture with the box. So the button stays inside the box, 100 by 100, and is only drawn further to the right. Clicks follow the drawing.
+    local slot = b.Slot; slot:SetPosition(xy(0, 0)); slot:SetSize(xy(math.min(W, 100), math.min(H, 100))); slot:SetZOrder(5); b:SetRenderTranslation(xy(X, Y))
+    b.ScaleBox:SetStretch(0)                                                -- the text in its own size. Made to fit, it becomes a dot, because the frame leaves it very little height
+    local name = row.ProducedItemName; name:SetVisibility(3)                -- the name reaches over the button and would catch the clicks
+    local w = width(name:GetText():ToString()); if w > X - 118 then name:SetRenderTransformPivot(xy(0, 0.5)); name:SetRenderScale(xy((X - 118) / w, (X - 118) / w)) end      -- a long name gets a bit smaller instead of running into the button
     return b
 end
 local function scan(box)                                                    -- all recipes on this page. Those that need a campfire, kiln or other station get no button
