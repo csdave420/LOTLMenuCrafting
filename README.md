@@ -4,7 +4,9 @@ A mod for the game [Lay of the Land](https://store.steampowered.com/app/2776090)
 
 **[Download MenuCrafting-1.0.1.zip](https://github.com/csdave420/LOTLMenuCrafting/raw/main/builds/1.0.1/MenuCrafting-1.0.1.zip)** · [Patch notes](CHANGELOG.md) · [Source code](source)
 
-**This is a test build.** Crafting with the button works in the real game (28 December 2026). The new look of the button in 1.0.1 was tested with a stand-in for the game, not in the real game yet. Back up your saves before you use it: copy the folder `%LOCALAPPDATA%\LayOfTheLand\Saved\SaveGames`.
+![The Crafting menu with a Craft button on every recipe. Missing ingredients are red](images/crafting-menu.png)
+
+Version 1.0.1 was tried in the real game on 28 December 2026: the menu looks right and crafting with the button works. A full bag, building materials and playing with a gamepad were only tested with a stand-in for the game. Back up your saves before you use it: copy the folder `%LOCALAPPDATA%\LayOfTheLand\Saved\SaveGames`.
 
 ## What it does
 - **Craft:** click the button to make one, or hold it to keep making more.
