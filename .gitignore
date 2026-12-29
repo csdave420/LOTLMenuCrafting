@@ -3,3 +3,6 @@ LayOfTheLand*.exe
 *.pak
 *.ucas
 *.utoc
+
+# Left over from building
+source/*.zip
